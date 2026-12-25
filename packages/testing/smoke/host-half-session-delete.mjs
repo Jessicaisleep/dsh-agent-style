@@ -10,7 +10,7 @@ import path from 'node:path'
 import { runsPath } from '../../../scripts/shared/debug-paths.mjs'
 import { ROOT, check } from './shared.mjs'
 
-const DELETE = '/dsh-claude-style/session-delete'
+const DELETE = '/dsh-agent-style/session-delete'
 
 function seedDirectory(home, id) {
   const dir = path.join(home, 'sessions', '--D-delete--', id)

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Claude Code Style",
-    "description": "Brings the Claude Code Desktop look and interaction to DeepSeek Harness — warm light and dark palettes, model picker, permission modes, usage statistics and account drawer."
+    "title": "dsh Agent Style",
+    "description": "14 switchable agent-style skins for the DeepSeek Harness web GUI — Claude Code, DeepSeek, WorkBuddy, Doubao, Baidu DuMate, Wenxin, Coze, Qwen, Qoder, Trae, Sensenova, ZCode, Grok and Antigravity, with one-click skin and light/dark switching."
   }
 }

@@ -1,10 +1,10 @@
 {
-  "id": "claude-style",
-  "name": "Claude Code Style",
-  "tagline": "Claude Code Desktop 深度定制化主题",
-  "accent": "#d97757",
+  "id": "agent-style",
+  "name": "dsh Agent Style",
+  "tagline": "多品牌智能体界面皮肤：Claude Code、Codex、Grok、豆包、文心、千问、Coze、Trae、Qoder 等 14 套风格",
+  "accent": "#6d4aff",
   "bodyAttr": "data-dsh-claude-style",
-  "package": "dsh-claude-style",
+  "package": "dsh-agent-style",
   "wiring": {
     "id": "ui-skin-claude-style"
   }

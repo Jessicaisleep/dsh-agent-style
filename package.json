@@ -1,6 +1,6 @@
 {
-  "name": "dsh-claude-style",
-  "description": "Claude Code Desktop theme for DeepSeek Harness (dsh) web GUI — visual & interaction overhaul",
+  "name": "dsh-agent-style",
+  "description": "Multi-brand agent UI skins for DeepSeek Harness (dsh) web GUI — 14 switchable skins including Claude Code, DeepSeek, WorkBuddy, Doubao, Baidu DuMate, Wenxin, Coze, Qwen, Qoder, Trae, Sensenova, ZCode, Grok and Antigravity; forked from dsh-claude-style",
   "version": "0.23.5",
   "type": "module",
   "main": "lib/host/index.js",
@@ -81,17 +81,20 @@
     "claude-code",
     "desktop-theme",
     "anthropic",
-    "editorial"
+    "editorial",
+    "skin",
+    "multi-brand",
+    "agent-ui"
   ],
   "license": "MIT",
-  "author": "Nwflower",
+  "author": "Nwflower (upstream dsh-claude-style); Jessicaisleep (dsh-agent-style fork)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Nwflower/dsh-claude-style.git"
+    "url": "git+https://github.com/Jessicaisleep/dsh-agent-style.git"
   },
-  "homepage": "https://github.com/Nwflower/dsh-claude-style#readme",
+  "homepage": "https://github.com/Jessicaisleep/dsh-agent-style#readme",
   "bugs": {
-    "url": "https://github.com/Nwflower/dsh-claude-style/issues"
+    "url": "https://github.com/Jessicaisleep/dsh-agent-style/issues"
   },
   "peerDependencies": {
     "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.2-rc.3",

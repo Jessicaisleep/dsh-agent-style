@@ -1,0 +1,42 @@
+/* The skin picker's cards: one vendor lockup over its name, on the shell
+   settings-cards.css gives every preview card. Light mode draws the lockup's
+   colour mark layer and dark mode its mono layer, both inlined in the page. */
+
+body[data-dsh-claude-style] .dsh-claude-skin-card {
+  gap: 8px;
+  min-height: 84px;
+  padding: 12px 10px;
+}
+
+body[data-dsh-claude-style] .dsh-claude-skin-card .dsh-claude-brand-card-lockup {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+body[data-dsh-claude-style] .dsh-claude-skin-card .dsh-claude-brand-card-lockup svg {
+  max-width: 100%;
+  height: 22px;
+}
+
+body[data-dsh-claude-style] .dsh-claude-skin-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body[data-dsh-claude-style] .dsh-claude-skin-card[data-active] .dsh-claude-skin-name {
+  color: var(--dsw-alias-label-primary);
+}
+
+body[data-dsh-claude-style][data-ds-dark-theme] .dsh-claude-skin-card .dsh-claude-brand-card-lockup .dsh-combine-mark-color {
+  display: none;
+}
+
+body[data-dsh-claude-style][data-ds-dark-theme] .dsh-claude-skin-card .dsh-claude-brand-card-lockup .dsh-combine-mark-mono {
+  display: block;
+}

@@ -3,6 +3,7 @@ import { BACKGROUND_OPACITY_DEFAULT, BACKGROUND_OPACITY_MAX, BACKGROUND_OPACITY_
 import { backgroundOpacityPercent } from '../../shared/background-opacity'
 import { webfontsUnavailable } from '../../shared/webfonts'
 import { brandRows } from './settings-brand'
+import { skinRows } from './settings-skins'
 import { paletteCardsRow, paletteManageButton } from './palette-cards'
 import { PercentControl } from './settings-percent-control'
 import { TypefaceCards } from './typeface-cards'
@@ -65,6 +66,7 @@ export function createSettingsAppearanceTab(): SettingsTab {
     const controls = view.controls
     const themeColours = prefs.palette !== PALETTE_HOST
     return [
+      ...skinRows(view),
       ...brandRows(view),
       {
         rank: 50,

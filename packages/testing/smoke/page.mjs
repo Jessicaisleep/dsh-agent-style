@@ -532,7 +532,7 @@ function page(name, tier, cases, probe = PROBE) {
         '<div class="_sessionRow_x_1" role="treeitem"><span class="_slot_x_1"><span class="_spinner_x_1" data-state="ongoing" style="width:14px;height:14px;--dsh-state-dot-stroke:1.17px;--dsh-state-dot-inset:0.875px" aria-hidden="true"><span></span><span></span></span></span><span class="_title_x_1">running session</span></div>' +
       '</div>'
   return `<!doctype html>
-<html><head><meta charset="utf-8"><title>dsh-claude-style smoke: ${name}</title></head>
+<html><head><meta charset="utf-8"><title>dsh-agent-style smoke: ${name}</title></head>
 <body>
 ${boot}
 ${skinOwner}

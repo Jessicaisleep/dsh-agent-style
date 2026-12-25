@@ -17,6 +17,7 @@ export default {
     { file: 'palette-schemes.css', rank: 321 },
     { file: 'palette-editor.css', rank: 322 },
     { file: 'brand-cards.css', rank: 323 },
+    { file: 'skin-cards.css', rank: 328 },
     { file: 'typeface-cards.css', rank: 327 },
   ],
   cases: ['settings', 'late-forms', 'host-palette', 'skin-center-handoff', 'skin-center-arrival'],

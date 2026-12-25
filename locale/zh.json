@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Claude Code 风格",
-    "description": "为 DeepSeek Harness 网页界面复刻 Claude Code Desktop 的视觉与交互体验，涵盖暖色与深色主题、模型选择器、权限切换、统计栏与账户抽屉。"
+    "title": "dsh Agent Style",
+    "description": "为 DeepSeek Harness 网页界面提供 14 套智能体风格皮肤：Claude Code、DeepSeek、WorkBuddy、豆包、百度搭子、文心、Coze、千问、Qoder、Trae、商汤小浣熊、ZCode、Grok、反重力，一键切换皮肤与明暗配色。"
   }
 }

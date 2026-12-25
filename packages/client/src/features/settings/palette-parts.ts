@@ -54,6 +54,18 @@ const PRESET_LABELS: Record<PalettePreset, CopyKey> = {
   forest: 'palettePresetForest',
   dusk: 'palettePresetDusk',
   rose: 'palettePresetRose',
+  workbuddy: 'palettePresetWorkbuddy',
+  doubao: 'palettePresetDoubao',
+  dumate: 'palettePresetDumate',
+  wenxin: 'palettePresetWenxin',
+  coze: 'palettePresetCoze',
+  qwen: 'palettePresetQwen',
+  qoder: 'palettePresetQoder',
+  trae: 'palettePresetTrae',
+  sensenova: 'palettePresetSensenova',
+  zcode: 'palettePresetZcode',
+  grok: 'palettePresetGrok',
+  antigravity: 'palettePresetAntigravity',
 }
 
 export function presetLabel(preset: PalettePreset) {

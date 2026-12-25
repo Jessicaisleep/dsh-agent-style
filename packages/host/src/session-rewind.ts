@@ -21,6 +21,7 @@ import type {
 } from '@dsh-claude-style/contracts/session-rewind'
 import type { DshContext, DshSessionObservation } from '@dsh-claude-style/engine/node/dsh'
 import { readEvents } from '@dsh-claude-style/engine/node/session-events'
+import { PACKAGE_NAME } from '@dsh-claude-style/contracts/package'
 import type { HostLiveSession, HostSessionPersistence, HostSessionsService, HostWorkspaceRegistry } from './host-services.js'
 import { pluginPath } from './paths.js'
 import { SESSION_ID_RE } from './session-name.js'
@@ -337,7 +338,7 @@ export class SessionRewind {
   }
 
   warn(message: string): void {
-    this.ctx.logger?.warn?.('dsh-claude-style: session rewind: ' + message)
+    this.ctx.logger?.warn?.(`${PACKAGE_NAME}: session rewind: ${message}`)
   }
 
   private checkpoint(sessionId: string, turn: number, seq: number | undefined, seen = new Set<string>()): TurnCheckpoint | undefined {
@@ -483,7 +484,7 @@ export class SessionRewind {
     if (!Number.isSafeInteger(messageSeq) || messageSeq <= 0 || !Number.isSafeInteger(turn) || turn <= 0) {
       throw new Error('session rewind: invalid message boundary')
     }
-    const events = await readEvents<SessionEvent>(this.ctx, 'dsh-claude-style', sessionId, 'the rewind plan')
+    const events = await readEvents<SessionEvent>(this.ctx, PACKAGE_NAME, sessionId, 'the rewind plan')
     if (events === null) throw new Error('session rewind: session history is unavailable')
     const turns = events.flatMap(event => event.type === 'turn/start' && typeof event.data?.turn === 'number' && event.data.turn >= turn
       ? [{ number: event.data.turn, seq: event.seq }] : [])
@@ -583,7 +584,7 @@ export class SessionRewind {
     if (request.childSessionId === plan.sessionId || Object.hasOwn(this.document.links, request.childSessionId) || this.conversationFor(request.childSessionId) !== undefined) {
       throw new Error('session rewind: child session id is already registered in lineage')
     }
-    const events = await readEvents<SessionEvent>(this.ctx, 'dsh-claude-style', plan.sessionId, 'the rewind commit')
+    const events = await readEvents<SessionEvent>(this.ctx, PACKAGE_NAME, plan.sessionId, 'the rewind commit')
     const headSeq = events?.at(-1)?.seq ?? -1
     if (events === null || headSeq !== plan.headSeq) {
       // The browser already created this fork; keep it hidden without changing the active source.
