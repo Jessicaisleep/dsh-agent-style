@@ -2,6 +2,58 @@
 
 All notable changes to `dsh-claude-style` are documented here, newest first.
 
+## [0.24.0] - 2026-12-28
+
+[中文](#cn-0.24.0) | [English](#en-0.24.0)
+
+<h3 id="cn-0.24.0">新增功能</h3>
+
+- 外观设置新增「Markdown 分层配色」，默认关闭。开启后，Agent 回复中的标题、加粗文字和引用按当前配色方案分色显示。
+
+### 体验优化
+
+- 兼容 DeepSeek Harness 0.4.0-alpha.1 的对话快照节点结构、推理档位说明部件类名与删除残留目录，同时保留 0.2.2-rc.3 起的旧版支持
+- 在宿主声明对应原生插槽时改用首页标题问候层、工作区执行机标记和模型座位官方团队图标，并让搜索中的扩展分组与自定义条目直接打开对应插件分组详情，旧宿主未声明插槽时保留原有问候覆盖与模型座位及搜索行为
+- 让折叠行的开合时长随可见位移缩放，短内容更快收放，长内容保持原有节奏，并在高度动画期间暂停浏览器滚动锚定
+
+### 问题修复
+
+- 记住上一次采用的配色与字体，设置表单和外观叠加返回前先恢复它们，启动时不再先显示默认的 Claude 配色。
+- 手机端把会话底栏的用量饼图右缘对齐输入框底部圆角起点，长模型名先经省略号让位，档位与用量控件不再提前换行。
+- 输入框带着附件时，键入或删空草稿后替身占位提示与发送按钮的灰态标记同帧更新，不再等页面上无关的变化来触发
+- 模型选择器的二级卡片关闭后不再保留菜单角色，宿主键盘快捷键不会因隐藏的模型列表而失效。
+- 系统通知改用会话标识的短哈希标签，避免桌面通知的 tag 超出 Windows 长度限制被静默丢弃
+- 修复 DSH 0.3.0-rc.3 的会话模块哈希以字母开头时首页版面和对话页吉祥物不加载的问题，并让带下划线的部件类名同时识别本地名在前和哈希在前两种写法
+- 配色和品牌方案在读取最新设置后开放编辑，避免启动时用缓存覆盖其他页面的修改。
+- 工作室首页按站立吉祥物的实际画框宽度收缩上下文行的右侧留空，放得下的预设名称完整显示。
+- 会话删除在宿主支持时先持有跨进程写锁预留再删除存储并清理归档，写锁冲突返回可重试提示，SQLite 等不支持删除的后端明确拒绝且不再删除本地同名目录或移除归档，旧宿主保持原目录删除方式
+- 会话面板优先读取工作目录投影并回退到原始目录，新增远程执行机字段与行内执行机及远程目录标识，回退检查点在轮次开始时使用当前工作目录并支持目录切换，远程执行机上的轮次只记录消息回退而不在本机运行 Git 或读取文件
+- 适配 DeepSeek Harness 0.4 对消息列宽度变量的重新定义，用户气泡的跟随宽度改用宿主气泡上限变量，回复排版与问题卡片按消息列实际宽度铺开，消息编辑框与窄屏表格不再取到回退宽度。
+
+<h3 id="en-0.24.0">New Features</h3>
+
+- The new Markdown colours switch in Appearance is off by default. Turn it on to distinguish headings, bold text and quotes in agent replies using the current colour scheme.
+
+### Improvements
+
+- Support DeepSeek Harness 0.4.0-alpha.1 chat snapshot nodes, the triggerCaption effort class and deletion residue directories while keeping support for DSH 0.2.2-rc.3 and later
+- Adopt native hero headline and workspace mark slots plus the official team icon slot entry on the self-drawn model seat when declared, open contributed plugin groups and custom entries directly from search results, and keep the existing DOM and search fallbacks on older hosts
+- Scale each fold's duration with its visible travel so short disclosures open and close sooner while long ones keep their pace, and suspend browser scroll anchoring during the height animation
+
+### Bug Fixes
+
+- Remember the last adopted colors and typefaces until settings and appearance overlays answer, avoiding the default Claude palette flash at startup.
+- On phones the context pie aligns with the start of the input's bottom-right corner, long model names yield through their ellipsis first, and the effort and usage controls stop wrapping early.
+- With an attachment in the composer, typing or emptying the draft refreshes the stand-in hint and the send button's empty-draft mark in the same frame, instead of waiting for an unrelated page change
+- A closed model picker's second card no longer keeps a menu role, so a hidden model list cannot disarm the host's keyboard shortcuts.
+- System notifications use short hashed session tags so desktop notices stay under the Windows tag limit and reach the system
+- Fix the home layout and conversation mascot not loading on DSH 0.3.0-rc.3 when a conversation CSS-module hash starts with a letter, and let underscore-prefixed part classes resolve both local-first and hash-first forms
+- Colour and brand schemes become editable once the latest settings arrive, so a starting page cannot overwrite changes made elsewhere with cached records.
+- The studio home reserves the standing mascot's own frame width in the context row, so a preset name that fits shows in full.
+- Delete sessions through a cross-process write-lock reservation before storage and archive removal where supported, return retryable conflicts on lock contention, refuse SQLite and other non-deleting backends explicitly without removing local directories or archive entries, and keep directory deletion on older hosts
+- Prefer the working-directory projection with header cwd fallback in the session panel, expose the execution host and show remote host and directory, checkpoint turns in the current working directory across directory moves, and keep turns on a remote execution host message-only without local Git or file reads
+- Adapt to DeepSeek Harness 0.4's scoped transcript width variables, so the followed user bubble uses the host bubble limit, typography and the question card fill the message column, and the message editor and narrow tables no longer receive fallback widths.
+
 ## [0.23.5] - 2026-12-20
 
 [中文](#cn-0.23.5) | [English](#en-0.23.5)
