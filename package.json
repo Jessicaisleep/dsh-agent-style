@@ -1,7 +1,7 @@
 {
   "name": "dsh-agent-style",
   "description": "Multi-brand agent UI skins for DeepSeek Harness (dsh) web GUI — 14 switchable skins including Claude Code, DeepSeek, WorkBuddy, Doubao, Baidu DuMate, Wenxin, Coze, Qwen, Qoder, Trae, Sensenova, ZCode, Grok and Antigravity; forked from dsh-claude-style",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "type": "module",
   "main": "lib/host/index.js",
   "icon": "lib/claude-mark.svg",

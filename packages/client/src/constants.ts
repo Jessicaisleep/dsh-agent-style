@@ -8,15 +8,15 @@ export { PACKAGE_NAME }
 export const STYLE_ID = 'dsh-agent-style-style'
 export const SKIN_CLASS_PREFIX = 'dsh-claude-'
 /** The surface sheets' own element, which stays while ds-bot's surface has the page (D74). */
-export const SURFACE_STYLE_ID = 'dsh-claude-style-surface'
+export const SURFACE_STYLE_ID = 'dsh-agent-style-surface'
 /** Optional Anthropic faces are declared only here, so absent files cause no requests. */
-export const WEBFONTS_STYLE_ID = 'dsh-claude-style-webfonts'
+export const WEBFONTS_STYLE_ID = 'dsh-agent-style-webfonts'
 /** The reveal's step rules, mounted by that feature alone so an off reveal costs no style recalculation (D108). */
-export const REVEAL_STYLE_ID = 'dsh-claude-style-reveal'
+export const REVEAL_STYLE_ID = 'dsh-agent-style-reveal'
 /** The composer's per-card line rules, generated while the draft renders in place (D115). */
-export const COMPOSER_LIVE_STYLE_ID = 'dsh-claude-style-composer-live'
+export const COMPOSER_LIVE_STYLE_ID = 'dsh-agent-style-composer-live'
 /** Transient transition-suppression sheet mounted only for the duration of a theme flip. */
-export const THEME_FLIP_STYLE_ID = 'dsh-claude-style-theme-flip'
+export const THEME_FLIP_STYLE_ID = 'dsh-agent-style-theme-flip'
 /** Names a composer card in those rules; its value is the card's number for this install. */
 export const COMPOSER_LIVE_ATTR = 'data-dsh-claude-composer-live'
 

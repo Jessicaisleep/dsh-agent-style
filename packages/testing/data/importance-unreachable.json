@@ -282,7 +282,6 @@
     {
       "reason": "模型选择器的分组与规则：临时宿主的目录里没有分组",
       "selectors": [
-        "body[data-dsh-claude-style] .dsh-claude-model-option[data-brand=claude] .dsh-claude-model-name",
         "body[data-dsh-claude-style] .dsh-claude-model-rule",
         "body[data-dsh-claude-style] .dsh-claude-model-rule-name"
       ]

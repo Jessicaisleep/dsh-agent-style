@@ -2,6 +2,18 @@
 
 All notable changes to `dsh-claude-style` are documented here, newest first.
 
+## [0.24.1] - 2026-12-28
+
+[中文](#cn-0.24.1) | [English](#en-0.24.1)
+
+<h3 id="cn-0.24.1">问题修复</h3>
+
+- 统一各注入样式表使用新插件标识，并清理已移除的模型名称规则的过时测试台账
+
+<h3 id="en-0.24.1">Bug Fixes</h3>
+
+- Use the renamed plugin identifiers for every injected stylesheet and drop the stale ledger entry for the removed model-name rule
+
 ## [0.24.0] - 2026-12-28
 
 [中文](#cn-0.24.0) | [English](#en-0.24.0)
