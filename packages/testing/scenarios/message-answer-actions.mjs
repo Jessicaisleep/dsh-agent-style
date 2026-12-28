@@ -27,6 +27,7 @@ function readPlacement(page) {
       })
       // 宿主的 Tooltip 可能给按钮套一层盒子：取按钮在行里的那一层，比较行的孩子。
       const holder = (node) => {
+        if (node === undefined || node === null) return null
         let at = node
         while (at.parentElement !== null && at.parentElement !== line) at = at.parentElement
         return at
@@ -59,6 +60,18 @@ async function waitForAnswers(page, count) {
   await page.waitForFunction((host) => document.querySelectorAll(host.answerRow).length >= host.count && document.querySelectorAll(host.streaming).length === 0, { ...HOST, count }, { timeout: 90000 })
 }
 
+/** Wait until each settled row has both of our actions mounted before reading placement. */
+async function waitForActionRows(page) {
+  await page.waitForFunction(({ rerun, remove }) => {
+    const labels = { rerun: new RegExp(rerun), remove: new RegExp(remove) }
+    const rows = [...document.querySelectorAll('[data-clock="end"]')]
+    return rows.length >= 2 && rows.every((line) => [...line.querySelectorAll('button')].filter((button) => {
+      const label = button.getAttribute('aria-label') ?? ''
+      return labels.rerun.test(label) || labels.remove.test(label)
+    }).length === 2)
+  }, { rerun: RERUN.source, remove: DELETE.source }, { timeout: 20000 })
+}
+
 async function waitForBranch(page, before) {
   await page.waitForFunction(({ selector, attribute, previous }) => {
     const current = document.querySelector(selector)?.getAttribute(attribute)
@@ -84,6 +97,7 @@ function messageAnswerActionsScenario({ check }) {
       notes.runningButtons = await runningAnswer.getByRole('button', { name: RERUN }).count() + await runningAnswer.getByRole('button', { name: DELETE }).count()
       await waitForAnswers(page, 2)
       notes.before = await read(page)
+      await waitForActionRows(page)
       // 两个按钮排在宿主行尾的用量与时间之前，跟宿主的动作按钮同处一簇。
       notes.placement = await readPlacement(page)
       const firstAnswer = page.locator(HOST.answerRow).first()
