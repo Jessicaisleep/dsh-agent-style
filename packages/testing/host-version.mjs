@@ -24,7 +24,7 @@ function output(commandLine) {
 /** The version published most recently, across every dist-tag: the registry's publish times decide. */
 function newestHostVersion() {
   const times = JSON.parse(output(`npm view ${HOST_PACKAGE} time --json`))
-  const published = Object.entries(times).filter(([key]) => key !== 'created' && key !== 'modified')
+  const published = Object.entries(times).filter(([key]) => key !== 'created' && key !== 'modified' && !key.startsWith('0.0.0-stage.'))
   published.sort(([, left], [, right]) => Date.parse(right) - Date.parse(left))
   return published[0][0]
 }
