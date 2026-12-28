@@ -110,7 +110,7 @@ dsh plugin --profile web add link:/path/to/dsh-agent-style        # 本地目录
 dsh plugin --profile web add github:Jessicaisleep/dsh-agent-style # GitHub 仓库
 ```
 
-也可从[插件市场](https://github.com/dsh-market/dsh-market)或 dsh-web-all 皮肤中心安装。同一时刻只启用一个主题；需要 dsh ≥ 0.2.2-rc.3（已在 0.3.0-rc.4 与 0.4.0-alpha.1 上验证），安装后重启 DeepSeek Harness。
+也可从[插件市场](https://github.com/dsh-market/dsh-market)或 dsh-web-all 皮肤中心安装。同一时刻只启用一个主题；需要 dsh ≥ 0.2.2-rc.3（不设版本上限，已在 0.3.0-rc.4、0.4.0-alpha.1 与 0.4.0-rc.1 上验证），安装后重启 DeepSeek Harness。
 
 ## 字体
 

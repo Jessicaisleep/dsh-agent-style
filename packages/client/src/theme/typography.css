@@ -189,7 +189,7 @@ body[data-dsh-claude-style] [data-dsh-claude-part~="table-scroll"] {
   /* Narrow tables stretch to the prose block; wide ones keep max-content and
      scroll inside this wrapper. */
   width: 100% !important;
-  max-width: var(--dsh-chat-content-width, 100%) !important;
+  max-width: 100% !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }

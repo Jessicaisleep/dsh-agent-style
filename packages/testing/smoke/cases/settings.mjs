@@ -27,7 +27,7 @@ export default {
     const PALETTE_CHILDREN = ['paletteCards', 'markdownPalette', 'backgroundOpacity']
     const expected = {
       general: ['brand', 'username', 'pageZoom', 'interfaceFontSize', 'sodium', 'soundCues', 'systemNotifications', 'statsFooterTokenFormat', 'billingCurrency', 'billingTable'],
-      appearance: ['sidebarBrand', 'brandLockup', 'typeface', 'homeLayout', 'homeSessionScope', 'homeRipple', 'mascot', 'mascotScope', 'palette', ...PALETTE_CHILDREN],
+      appearance: ['skin', 'sidebarBrand', 'brandLockup', 'typeface', 'homeLayout', 'homeSessionScope', 'homeRipple', 'mascot', 'mascotScope', 'palette', ...PALETTE_CHILDREN],
       conversation: ['viewTabs', 'hideToolbarOutsideConversation', 'headerBand', 'processRows', 'questionCard', 'answerAnchor', 'turnNavPosition', 'messageActions'],
       composer: ['composerScope', 'composerBottomGap', 'permissionsControl', 'modelPicker', 'effortSlider', 'effortAccent', 'modelDescriptions', 'modelGroupsFolded', 'quickProviders', 'peakrate', 'contextDisplay', 'statsPosition'],
       sidebar: ['collapseFooter', 'banLocale', 'sidebarSearch', 'searchStyle', 'workspaceView', 'sidebarPeek', 'sidebarEntries', 'sidebarLayout', 'sessionPanel'],
@@ -85,7 +85,7 @@ export default {
     const pinnedCards = palette.pinned || {}
     const customCards = palette.custom || {}
     // The presets PALETTE_PRESETS names, ahead of any scheme the reader stores.
-    const PRESETS = 6
+    const PRESETS = 18
     check('every colour card is a button, the card the page paints is pressed and the others stand ready: the presets always, the reader schemes after them once stored',
       [followingCards, pinnedCards].every((state) => (state.cards || []).length === PRESETS) && (customCards.cards || []).length === PRESETS + 1 &&
         [followingCards, pinnedCards, customCards].every((state) => state.cards.every((card) => card.role === 'button' && card.pressed === (card.active ? 'true' : 'false') &&

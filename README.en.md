@@ -110,7 +110,7 @@ dsh plugin --profile web add link:/path/to/dsh-agent-style        # local direct
 dsh plugin --profile web add github:Jessicaisleep/dsh-agent-style # GitHub repository
 ```
 
-Also available from the [plugin market](https://github.com/dsh-market/dsh-market) or the Skin Center of dsh-web-all. Enable one theme at a time; dsh ≥ 0.2.2-rc.3 is required (verified on 0.3.0-rc.4 and 0.4.0-alpha.1), and restart DeepSeek Harness after installing.
+Also available from the [plugin market](https://github.com/dsh-market/dsh-market) or the Skin Center of dsh-web-all. Enable one theme at a time; dsh ≥ 0.2.2-rc.3 is required (no upper version limit; verified on 0.3.0-rc.4, 0.4.0-alpha.1 and 0.4.0-rc.1), and restart DeepSeek Harness after installing.
 
 ## Fonts
 

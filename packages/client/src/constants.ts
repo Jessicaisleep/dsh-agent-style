@@ -5,7 +5,7 @@ import { PACKAGE_NAME } from '@dsh-claude-style/contracts/package'
 import { PLUGIN_ENTRY_UPDATE_SELECTOR } from '@dsh-claude-style/contracts/dom'
 export { PACKAGE_NAME }
 
-export const STYLE_ID = 'dsh-claude-style-style'
+export const STYLE_ID = 'dsh-agent-style-style'
 export const SKIN_CLASS_PREFIX = 'dsh-claude-'
 /** The surface sheets' own element, which stays while ds-bot's surface has the page (D74). */
 export const SURFACE_STYLE_ID = 'dsh-claude-style-surface'
