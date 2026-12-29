@@ -1,0 +1,4 @@
+# Multi-brand agent style bundle patch: inserts its dsh.client row into the web roster.
+- insert:
+    - id: ui-skin-claude-style
+      name: 'dsh-agent-style'
