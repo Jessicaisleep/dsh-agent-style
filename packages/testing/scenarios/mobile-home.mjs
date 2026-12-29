@@ -50,6 +50,13 @@ function mobileHomeScenario() {
         await page.screenshot({ path: path.join(out, `mobile-home-${scheme}.png`) })
       }
       await page.setViewportSize({ width: 1280, height: 900 })
+      // The studio switches to its desktop geometry after the resize event; let that settle before reading the boxes.
+      await page.waitForFunction((host) => {
+        const panel = document.querySelector('section[aria-busy="false"]')
+        const card = document.querySelector(host.card)
+        if (panel === null || card === null) return false
+        return Math.abs(panel.getBoundingClientRect().left - card.getBoundingClientRect().left) <= 1
+      }, { card: COMPOSER_CARD_SELECTOR }, { timeout: 5000 }).catch(() => {})
       notes.desktop = await read(page)
     },
     async assert({ session, notes }) {
