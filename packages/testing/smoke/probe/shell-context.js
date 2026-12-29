@@ -367,10 +367,18 @@
       }
       var countBefore = readFigures()
       window.__pushStats('sessionStats', { turns: 8, steps: 400, decodeMs: 2000, decodeTokens: 240 })
-      await sleep(70)
-      var countDuring = readFigures()
-      await sleep(700)
+      var countSamples = []
+      for (var sample = 0; sample < 24; sample += 1) {
+        await sleep(25)
+        countSamples.push(readFigures())
+      }
+      await sleep(200)
       var countAfter = readFigures()
+      var countDuring = countSamples.find(function (sampleValues) {
+        return sampleValues.some(function (value, index) {
+          return value !== countBefore[index] && value !== countAfter[index]
+        })
+      }) || countSamples[Math.floor(countSamples.length / 2)] || countBefore
       r.statsInline.count = { before: countBefore, during: countDuring, after: countAfter }
       // Switching the composer bar off removes the line live while the popover keeps its rows.
       window.__pushForm({ statsPosition: 'off' })
